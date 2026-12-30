@@ -121,21 +121,24 @@ test "pending chain adopts later rejection" {
 }
 
 ///|
-test "panic duplicate fulfillment" {
+#panic
+test "duplicate fulfillment" {
   let (_, r) = make()
   r.fullfill(1)
   r.fullfill(2)
 }
 
 ///|
-test "panic rejection after fulfillment" {
+#panic
+test "rejection after fulfillment" {
   let (_, r) = make()
   r.fullfill(1)
   r.reject(Failed)
 }
 
 ///|
-test "panic fulfillment after rejection" {
+#panic
+test "fulfillment after rejection" {
   let (_, r) = make()
   r.reject(Failed)
   r.fullfill(1)
